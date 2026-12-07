@@ -37,6 +37,46 @@ jobs:
           CHANNEL_CHAT_ID: ${{ secrets.CHANNEL_CHAT_ID }}
           INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
 
+          
+        - name: Test Telegram delivery
+          env:
+            BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+            CHAT_ID: ${{ secrets.CHAT_ID }}
+            CHANNEL_CHAT_ID: ${{ secrets.CHANNEL_CHAT_ID }}
+          run: |
+            python - <<'PY'
+            import os
+            import json
+            import urllib.request
+
+            token = os.environ["BOT_TOKEN"]
+            chats = [
+                os.environ["CHAT_ID"],
+                os.environ["CHANNEL_CHAT_ID"]
+            ]
+
+            for chat in chats:
+                url = f"https://api.telegram.org/bot{token}/sendMessage"
+                data = json.dumps({
+                    "chat_id": chat,
+                    "text": "🚀 AGP Notifications: GitHub Actions Telegram delivery test successful!"
+                }).encode()
+
+                request = urllib.request.Request(
+                    url,
+                    data=data,
+                    headers={"Content-Type": "application/json"}
+                )
+
+                with urllib.request.urlopen(request) as response:
+                    result = json.loads(response.read())
+
+                if not result.get("ok"):
+                    raise RuntimeError("Telegram rejected the message")
+
+                print(f"Test message sent successfully to {chat}")
+            PY
+
       - name: Save monitoring state
         run: |
           git config user.name "github-actions[bot]"
