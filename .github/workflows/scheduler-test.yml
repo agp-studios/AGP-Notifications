@@ -1,0 +1,16 @@
+name: Scheduler Test
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+jobs:
+  scheduler-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirm scheduled workflow started
+        run: |
+          echo "Scheduler test started successfully."
+          echo "Event: ${{ github.event_name }}"
+          echo "Time (UTC): $(date -u)"
