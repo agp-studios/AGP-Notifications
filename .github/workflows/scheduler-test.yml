@@ -1,6 +1,9 @@
 name: Scheduler Test
 
 on:
+  push:
+    paths:
+      - '.github/workflows/scheduler-test.yml'
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
