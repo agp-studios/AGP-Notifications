@@ -77,7 +77,7 @@ Required secrets:
 
 The monitoring workflow is located at:
 
-`.github/workflows/monitor.yml`
+[.github/workflows/monitor.yml](https://github.com/agp-studios/AGP-Notifications/blob/main/.github/workflows/monitor.yml)
 
 It runs automatically every 10 minutes and can also be started manually from the GitHub Actions tab.
 
