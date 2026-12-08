@@ -15,6 +15,7 @@ TOKEN = os.getenv("BOT_TOKEN")
 CHAT_ID = os.getenv("CHAT_ID")
 CHANNEL_CHAT_ID = os.getenv("CHANNEL_CHAT_ID")
 INSTAGRAM_ACCESS_TOKEN = os.getenv("INSTAGRAM_ACCESS_TOKEN")
+DISCORD_WEBHOOK_URL = os.getenv("DISCORD_WEBHOOK_URL")
 
 INSTAGRAM_USER_ID = "17841457188912823"
 INSTAGRAM_USERNAME = "agp.studios"
@@ -97,6 +98,18 @@ async def send_notification(bot, message):
                 "Could not send notification to %s",
                 destination,
             )
+
+    if DISCORD_WEBHOOK_URL:
+        try:
+            async with httpx.AsyncClient(timeout=15) as client:
+                response = await client.post(
+                    DISCORD_WEBHOOK_URL,
+                    json={"content": message[:2000]},
+                )
+                response.raise_for_status()
+            logger.info("Notification sent to Discord")
+        except Exception:
+            logger.exception("Could not send notification to Discord")
 
 
 # ---------------- GITHUB ----------------
