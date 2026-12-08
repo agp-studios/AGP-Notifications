@@ -81,6 +81,7 @@ async def send_notification(bot, message):
         CHAT_ID,
         CHANNEL_CHAT_ID,
     ]))
+    failed_destinations = []
 
     for destination in destinations:
         if not destination:
@@ -91,13 +92,11 @@ async def send_notification(bot, message):
                 chat_id=destination,
                 text=message,
             )
-            logger.info("Notification sent to %s", destination)
+            logger.info("Notification sent to Telegram destination.")
 
         except Exception:
-            logger.exception(
-                "Could not send notification to %s",
-                destination,
-            )
+            logger.exception("Could not send notification to a Telegram destination.")
+            failed_destinations.append("Telegram")
 
     if DISCORD_WEBHOOK_URL:
         try:
@@ -110,6 +109,13 @@ async def send_notification(bot, message):
             logger.info("Notification sent to Discord")
         except Exception:
             logger.exception("Could not send notification to Discord")
+            failed_destinations.append("Discord")
+
+    if failed_destinations:
+        destinations_text = ", ".join(failed_destinations)
+        raise RuntimeError(
+            f"Notification delivery failed for: {destinations_text}"
+        )
 
 
 # ---------------- GITHUB ----------------
@@ -156,9 +162,6 @@ async def check_github(bot):
                         logger.info("GitHub commit baseline: %s", repo)
 
                     elif old_sha != sha:
-                        repo_state["commit"] = sha
-                        changed = True
-
                         message = latest["commit"]["message"].splitlines()[0]
 
                         await send_notification(
@@ -170,6 +173,10 @@ async def check_github(bot):
                                 f"View Commit: {latest['html_url']}"
                             ),
                         )
+
+                        # Advance the cursor only after notification delivery succeeds.
+                        repo_state["commit"] = sha
+                        changed = True
 
                 # Check latest release independently.
                 try:
@@ -188,9 +195,6 @@ async def check_github(bot):
                         logger.info("GitHub release baseline: %s", repo)
 
                     elif old_tag != tag:
-                        repo_state["release"] = tag
-                        changed = True
-
                         await send_notification(
                             bot,
                             (
@@ -200,6 +204,10 @@ async def check_github(bot):
                                 f"View release: {release['html_url']}"
                             ),
                         )
+
+                        # Advance the cursor only after notification delivery succeeds.
+                        repo_state["release"] = tag
+                        changed = True
 
                 except httpx.HTTPStatusError as error:
                     if error.response.status_code != 404:
