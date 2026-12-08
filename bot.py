@@ -164,10 +164,10 @@ async def check_github(bot):
                         await send_notification(
                             bot,
                             (
-                                "🐙 New GitHub Commit!\n\n"
+                                "🐦‍🔥 New GitHub Commit!\n\n"
                                 f"Repository: {repo}\n"
-                                f"Message: {message[:300]}\n\n"
-                                f"View commit: {latest['html_url']}"
+                                f"Commit Massage: {message[:300]}\n\n"
+                                f"View Commit: {latest['html_url']}"
                             ),
                         )
 
@@ -272,7 +272,7 @@ async def check_youtube(bot):
                     await send_notification(
                         bot,
                         (
-                            "▶️ New YouTube Upload!\n\n"
+                            "📺 New YouTube Video Upload!\n\n"
                             f"Channel: {channel_name}\n"
                             f"Video: {video.get('title', 'New video')}\n\n"
                             f"Watch here: {video.get('link', '')}"
@@ -355,9 +355,8 @@ async def check_instagram(bot):
             await send_notification(
                 bot,
                 (
-                    "📸 New Instagram Upload!\n\n"
+                    f"📸 New Instagram {post.get('media_type', 'POST')} Upload!\n\n"
                     f"Account: @{INSTAGRAM_USERNAME}\n"
-                    f"Type: {post.get('media_type', 'POST')}\n"
                     f"Caption: {(post.get('caption') or 'No caption')[:700]}\n\n"
                     f"View post: {post.get('permalink', '')}"
                 ),
