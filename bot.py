@@ -166,7 +166,7 @@ async def check_github(bot):
                             (
                                 "🐦‍🔥 New GitHub Commit!\n\n"
                                 f"Repository: {repo}\n"
-                                f"Commit Massage: {message[:300]}\n\n"
+                                f"Commit Message: {message[:300]}\n\n"
                                 f"View Commit: {latest['html_url']}"
                             ),
                         )
