@@ -4,5 +4,9 @@
   },
   "agp-studios/Frame-OS": {
     "commit": "85c41d32adb45eb7c95a4896871c8e97dba06e98"
+  },
+  "agp-studios/agp-studios.github.io": {
+    "commit": "9835531f990ac700e52fe9cb71dc518d226b8dd9",
+    "release": "v1.0.1"
   }
 }
