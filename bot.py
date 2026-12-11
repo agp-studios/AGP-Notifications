@@ -23,6 +23,7 @@ INSTAGRAM_USERNAME = "agp.studios"
 REPOS = [
     "agp-studios/agp-studios",
     "agp-studios/Frame-OS",
+    "agp-studios/agp-studios.github.io",
 ]
 
 CHANNELS = [
